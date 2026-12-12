@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#174c3c">
+    <title>Unsere Ausgabenapp</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body>
+
+    <header>
+        <h1>Unsere Ausgaben</h1>
+        <p>Michael & Manuela</p>
+    </header>
+
+    <main>
+        <section class="summary">
+            <h2 id="monat">Monatsübersicht</h2>
+            <div id="gesamt">— €</div>
+            <p id="status">Dropbox noch nicht verbunden</p>
+        </section>
+
+        <h2>Ausgabe erfassen</h2>
+
+        <div id="kategorien" class="grid"></div>
+
+        <dialog id="buchungsdialog">
+            <form id="buchungsformular">
+                <h2 id="kategorie"></h2>
+
+                <label for="betrag">Betrag in Euro</label>
+                <input id="betrag"
+                       type="text"
+                       inputmode="decimal"
+                       placeholder="0,00"
+                       required>
+
+                <label for="beschreibung">Beschreibung</label>
+                <input id="beschreibung"
+                       placeholder="z. B. BILLA">
+
+                <label for="datum">Datum</label>
+                <input id="datum" type="date" required>
+
+                <button type="submit">Speichern</button>
+                <button type="button" id="abbrechen">
+                    Abbrechen
+                </button>
+            </form>
+        </dialog>
+
+        <section id="uebersicht">
+            <h2>Monatsübersicht</h2>
+            <div id="ausgabenliste"></div>
+        </section>
+    </main>
+
+    <footer>Unsere gemeinsame Ausgabenapp</footer>
+
+    <script src="app.js"></script>
+
+</body>
+</html>
