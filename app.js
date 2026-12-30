@@ -308,6 +308,7 @@ rememberBox.append(check,' Auf diesem privaten Gerät angemeldet bleiben');
 $('dropboxLogin').after(rememberBox);
 $('gesamt').textContent='— €';showMonth();
 $('dropboxLogin').onclick=login;
+$('betrag').setAttribute('inputmode','text');
 const quote=v=>'"'+String(v).replace(/"/g,'""')+'"';
 function pending() { return JSON.parse(localStorage.getItem(pendingKey)||'null'); }
 function openBooking(k) {
@@ -387,7 +388,7 @@ $('buchungsformular').addEventListener('submit',async e=>{
     let cents;
     try{cents=amountCents($('betrag').value);}catch{alert('Bitte einen gültigen Betrag eingeben.');return;}
     const date=$('datum').value,note=$('beschreibung').value;
-    if(cents<=0||!/^\d{4}-\d{2}-\d{2}$/.test(date)){alert('Bitte Betrag und Datum prüfen.');return;}
+    if(cents===0||!/^\d{4}-\d{2}-\d{2}$/.test(date)){alert('Bitte Betrag und Datum prüfen.');return;}
     if(/^\s*[=+@-]/.test(note)){alert('Notiz darf nicht mit =, +, @ oder - beginnen.');return;}
     const id=crypto.randomUUID();
     const p={id,path:ROOT+'/Buchungen/Buchung_'+date+'_'+id+'.csv',
